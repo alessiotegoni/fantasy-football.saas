@@ -27,14 +27,14 @@ import {
 } from "@/features/league/settings/queries/setting";
 import { getLineupsPlayers } from "@/features/league/matches/queries/match";
 import { getPlayersMatchdayBonusMaluses } from "@/features/dashboard/admin/bonusMaluses/queries/bonusMalus";
-import { enrichLineupPlayers } from "@/features/league/matches/utils/lineupPlayers";
 import { leagueMatchResults, TacticalModule } from "@/drizzle/schema";
 import {
   getGoals,
   getPoints,
 } from "@/features/league/matches/utils/matchResult";
-import { calculateLineupsTotalVote } from "@/features/league/matches/utils/lineup";
 import { formatVoteValue } from "@/features/dashboard/redaction/votes/utils/vote";
+import { enrichLineupPlayers } from "@/features/league/matches/utils/LineupPlayers";
+import { calculateLineupsTotalVote } from "@/features/league/matches/utils/Lineup";
 
 enum CALCULATION_MESSAGES {
   MATCHDAY_CALCULATED_SUCCESFULLY = "Giornata calcolata con successo!",

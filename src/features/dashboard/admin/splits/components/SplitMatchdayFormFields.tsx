@@ -12,22 +12,30 @@ import { DatetimePicker } from "@/components/ui/datetimepicker";
 import SplitMatchdayType from "./SplitMatchdayType";
 import SplitStatus from "./SplitStatus";
 import { FieldValues, Path, useFormContext } from "react-hook-form";
+import {
+  CreateSplitMatchdaysSchema,
+  UpdateSplitMatchdaySchema,
+} from "../schema/splitMatchday";
+import { MatchdayType, SplitStatusType } from "@/drizzle/schema";
+
+type SplitMatchdaySchema = Omit<UpdateSplitMatchdaySchema, "id">;
+type NamePrefix = `matchdays.${number}`;
 
 type Props = {
-  namePrefix?: string;
+  namePrefix?: NamePrefix;
 };
 
-export default function SplitMatchdayFormFields<T extends FieldValues>({
-  namePrefix,
-}: Props) {
-  const form = useFormContext<T>();
+export default function SplitMatchdayFormFields({ namePrefix }: Props) {
+  const form = useFormContext<
+    UpdateSplitMatchdaySchema | CreateSplitMatchdaysSchema
+  >();
 
   function getFieldName(
-    namePrefix: string | undefined,
-    fieldName: Path<T>
-  ): Path<T> {
+    namePrefix: NamePrefix | undefined,
+    fieldName: Path<SplitMatchdaySchema>
+  ): Path<SplitMatchdaySchema | CreateSplitMatchdaysSchema> {
     if (!namePrefix) return fieldName;
-    return `${namePrefix}.${fieldName}` as Path<T>;
+    return `${namePrefix}.${fieldName}`;
   }
 
   return (
@@ -40,7 +48,7 @@ export default function SplitMatchdayFormFields<T extends FieldValues>({
             <FormLabel>Stato</FormLabel>
             <FormControl>
               <SplitStatus
-                status={field.value}
+                status={field.value as SplitStatusType}
                 onStatusChange={field.onChange}
                 canUpdate
               />
@@ -57,7 +65,7 @@ export default function SplitMatchdayFormFields<T extends FieldValues>({
             <FormLabel>Tipo</FormLabel>
             <FormControl>
               <SplitMatchdayType
-                type={field.value}
+                type={field.value as MatchdayType}
                 onTypeChange={field.onChange}
                 canUpdate
               />
@@ -69,15 +77,16 @@ export default function SplitMatchdayFormFields<T extends FieldValues>({
       <FormField
         control={form.control}
         name={getFieldName(namePrefix, "number")}
-        render={({ field }) => (
+        render={({ field: { value, onChange, ...restFields } }) => (
           <FormItem>
             <FormLabel>Numero giornata</FormLabel>
             <FormControl>
               <Input
                 type="number"
                 placeholder="Numero della giornata"
-                {...field}
-                onChange={(e) => field.onChange(parseInt(e.target.value))}
+                value={typeof value === "number" ? value : undefined}
+                onChange={(e) => onChange(parseInt(e.target.value))}
+                {...restFields}
               />
             </FormControl>
             <FormMessage />
@@ -88,12 +97,12 @@ export default function SplitMatchdayFormFields<T extends FieldValues>({
         <FormField
           control={form.control}
           name={getFieldName(namePrefix, "startAt")}
-          render={({ field }) => (
+          render={({ field: { value, onChange } }) => (
             <FormItem className="flex flex-col">
               <FormLabel>Data di inizio</FormLabel>
               <DatetimePicker
-                date={field.value}
-                onDateChange={field.onChange}
+                date={value instanceof Date ? value : new Date()}
+                onDateChange={onChange}
                 showTime
               />
               <FormMessage />
@@ -103,12 +112,12 @@ export default function SplitMatchdayFormFields<T extends FieldValues>({
         <FormField
           control={form.control}
           name={getFieldName(namePrefix, "endAt")}
-          render={({ field }) => (
+          render={({ field: { value, onChange } }) => (
             <FormItem className="flex flex-col">
               <FormLabel>Data di fine</FormLabel>
               <DatetimePicker
-                date={field.value}
-                onDateChange={field.onChange}
+                date={value instanceof Date ? value : new Date()}
+                onDateChange={onChange}
                 showTime
               />
               <FormMessage />
