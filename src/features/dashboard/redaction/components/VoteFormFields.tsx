@@ -11,26 +11,25 @@ import PlayersSelect from "../../admin/players/components/PlayersSelect";
 import { Player } from "../../admin/players/queries/player";
 import { cn } from "@/lib/utils";
 import { MatchdayVote } from "../queries/vote";
+import { AssignVoteSchema, CreateVotesSchema } from "../votes/schema/vote";
+
+type NamePrefix = `votes.${number}`;
 
 type Props = {
-  namePrefix?: string;
+  namePrefix?: NamePrefix;
   vote?: MatchdayVote;
   players?: Player[];
 };
 
-export default function VoteFormFields<T extends FieldValues>({
-  namePrefix,
-  vote,
-  players,
-}: Props) {
-  const form = useFormContext<T>();
+export default function VoteFormFields({ namePrefix, vote, players }: Props) {
+  const form = useFormContext<AssignVoteSchema | CreateVotesSchema>();
 
   function getFieldName(
-    namePrefix: string | undefined,
-    fieldName: Path<T>
-  ): Path<T> {
+    namePrefix: NamePrefix | undefined,
+    fieldName: Path<AssignVoteSchema>
+  ): Path<AssignVoteSchema | CreateVotesSchema> {
     if (!namePrefix) return fieldName;
-    return `${namePrefix}.${fieldName}` as Path<T>;
+    return `${namePrefix}.${fieldName}`;
   }
 
   return (
@@ -48,11 +47,15 @@ export default function VoteFormFields<T extends FieldValues>({
       <FormField
         control={form.control}
         name={getFieldName(namePrefix, "vote")}
-        render={({ field }) => (
+        render={({ field: { value, ...restFields } }) => (
           <FormItem>
             <FormLabel>Voto</FormLabel>
             <FormControl>
-              <NumberInput {...field} step={0.5} />
+              <NumberInput
+                {...restFields}
+                value={typeof value === "number" ? value : undefined}
+                step={0.5}
+              />
             </FormControl>
             <FormMessage />
           </FormItem>

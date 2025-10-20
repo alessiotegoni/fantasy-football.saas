@@ -40,7 +40,7 @@ export default function BonusMalusFormFields({
   function getFieldName(
     namePrefix: NamePrefix | undefined,
     fieldName: Path<AssignBonusMalusSchema>
-  ): Path<AssignBonusMalusSchema> | Path<CreateBonusMalusSchema> {
+  ): Path<AssignBonusMalusSchema | CreateBonusMalusSchema> {
     if (!namePrefix) return fieldName;
     return `${namePrefix}.${fieldName}`;
   }
