@@ -1,7 +1,6 @@
 "use client";
 import { PositionId } from "@/drizzle/schema";
 import { LineupPlayer } from "@/features/league/matches/queries/match";
-import { getPositionOrder } from "@/features/league/matches/utils/lineupPlayers";
 import useMyLineup from "@/hooks/useMyLineup";
 import {
   Collision,
@@ -12,6 +11,7 @@ import {
 } from "@dnd-kit/core";
 import { useState } from "react";
 import LineupPlayerCard from "@/features/league/matches/components/LineupPlayerCard";
+import { getPositionOrder } from "@/features/league/matches/utils/LineupPlayers";
 
 export default function MyLineupDndProvider({
   children,

@@ -5,13 +5,10 @@ import { MyLineupContext } from "@/contexts/MyLineupProvider";
 import { TeamPlayer } from "@/features/league/teamsPlayers/queries/teamsPlayer";
 import useSortPlayers from "./useSortPlayers";
 import { LineupPlayer } from "@/features/league/matches/queries/match";
-import {
-  formatTeamPlayer,
-  getPositionOrder,
-} from "@/features/league/matches/utils/lineupPlayers";
 import { PositionId } from "@/drizzle/schema";
-import { reorderBench } from "@/features/league/matches/utils/lineup";
 import { arrayMove } from "@dnd-kit/sortable";
+import { reorderBench } from "@/features/league/matches/utils/Lineup";
+import { formatTeamPlayer, getPositionOrder } from "@/features/league/matches/utils/LineupPlayers";
 
 export default function useMyLineup(teamPlayers: TeamPlayer[] = []) {
   const context = useContext(MyLineupContext);

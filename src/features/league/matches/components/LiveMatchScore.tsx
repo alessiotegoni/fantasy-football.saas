@@ -1,8 +1,8 @@
 import { SplitMatchday } from "@/features/dashboard/admin/splits/queries/split";
-import { calculateLineupsTotalVote } from "../utils/lineup";
 import ScoresSeparator from "./ScoresSeparator";
 import { formatVoteValue } from "@/features/dashboard/redaction/votes/utils/vote";
 import { Badge } from "@/components/ui/badge";
+import { calculateLineupsTotalVote } from "../utils/Lineup";
 
 type Props = {
   totalVotes: ReturnType<typeof calculateLineupsTotalVote>;

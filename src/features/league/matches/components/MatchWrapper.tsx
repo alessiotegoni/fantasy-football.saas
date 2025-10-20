@@ -10,13 +10,13 @@ import { getTeamsPlayers } from "../../teamsPlayers/queries/teamsPlayer";
 import { LineupTeam } from "../utils/match";
 import SaveLineupButton from "./SaveLineupButton";
 import PlayersDialog from "./PlayersDialog";
-import { getPresident, groupLineupsPlayers } from "../utils/lineupPlayers";
 import LineupMatchCard from "./LineupMatchCard";
 import BenchSkeleton from "./skeletons/BenchSkeleton";
 import { AwayLineupSlot, HomeLineupSlot } from "./LineupSlot";
 import { getTacticalModules } from "@/features/dashboard/admin/tacticalModules/queries/tacticalModule";
 import { getLeagueModules } from "../../settings/queries/setting";
 import { SplitMatchday } from "@/features/dashboard/admin/splits/queries/split";
+import { getPresident, groupLineupsPlayers } from "../utils/LineupPlayers";
 
 type Props = {
   matchInfo: MatchInfo;

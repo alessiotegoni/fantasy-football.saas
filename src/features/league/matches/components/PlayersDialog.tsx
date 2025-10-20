@@ -19,7 +19,7 @@ import { TeamPlayer } from "../../teamsPlayers/queries/teamsPlayer";
 import useMyLineup from "@/hooks/useMyLineup";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import PlayersSelectList from "./PlayersSelectList";
-import { findNextAvailablePositionId } from "../utils/lineupPlayers";
+import { findNextAvailablePositionId } from "../utils/LineupPlayers";
 
 export default function PlayersDialog({
   playersPromise,

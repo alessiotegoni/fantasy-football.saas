@@ -1,9 +1,9 @@
 import { LineupPlayer } from "../queries/match";
-import { calculateLineupsTotalVote } from "../utils/lineup";
 import { LineupTeam } from "../utils/match";
 import MatchCard from "./MatchCard";
 import LiveMatchScore from "./LiveMatchScore";
 import { SplitMatchday } from "@/features/dashboard/admin/splits/queries/split";
+import { calculateLineupsTotalVote } from "../utils/Lineup";
 
 type Props = {
   id: string;

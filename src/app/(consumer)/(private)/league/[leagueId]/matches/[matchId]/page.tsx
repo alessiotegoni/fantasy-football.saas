@@ -6,7 +6,6 @@ import {
   MatchInfo,
 } from "@/features/league/matches/queries/match";
 import { getMyTeam } from "@/features/league/matches/utils/match";
-import { enrichLineupPlayers } from "@/features/league/matches/utils/lineupPlayers";
 import { getPlayersMatchdayBonusMaluses } from "@/features/dashboard/admin/bonusMaluses/queries/bonusMalus";
 import { getUserTeamId } from "@/features/dashboard/user/queries/user";
 import { getUserId } from "@/features/dashboard/user/utils/user";
@@ -17,58 +16,7 @@ import MyLineupDndProvider from "@/contexts/MyLineupDndProvider";
 import { getCurrentMatchday } from "@/features/dashboard/admin/splits/queries/split";
 import { getBonusMalusesSettings } from "@/features/league/settings/queries/setting";
 import { CustomBonusMalus } from "@/drizzle/schema";
-
-// React instrumentation encountered an error: RangeError: Maximum call stack size exceeded
-//     at unmountInstanceRecursively (renderer.js:2757:12)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
-//     at unmountInstanceRecursively (renderer.js:2773:7)
-//     at unmountRemainingChildren (renderer.js:2427:7)
+import { enrichLineupPlayers } from "@/features/league/matches/utils/LineupPlayers";
 
 export default async function MatchPage({
   params,

@@ -5,13 +5,9 @@ import useMyLineup from "@/hooks/useMyLineup";
 import PlayerCard from "../../teamsPlayers/components/PlayerCard";
 import ScrollArea from "@/components/ui/scroll-area";
 import { LineupPlayer } from "../queries/match";
-import {
-  findNextAvailablePositionId,
-  formatTeamPlayer,
-  getPositionOrder,
-} from "../utils/lineupPlayers";
 import { PositionId, PRESIDENT_ROLE_ID } from "@/drizzle/schema";
 import { useMemo } from "react";
+import { findNextAvailablePositionId, formatTeamPlayer, getPositionOrder } from "../utils/LineupPlayers";
 
 export default function PlayersSelectList({
   availablePlayers,
