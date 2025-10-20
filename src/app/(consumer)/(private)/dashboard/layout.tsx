@@ -14,7 +14,7 @@ import {
 import DashboardRolesProvider from "@/contexts/DashboardRolesProvider";
 import { Topbar } from "@/features/league/leagues/components/TopBar";
 
-export default async function DashboardLayout({ children }: LayoutProps<"/">) {
+export default async function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
   const user = await getUser();
   if (!user) redirect("/");
 
